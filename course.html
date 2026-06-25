@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Essentials of Private Equity — Mark Richardson Masterclass</title>
+<meta name="description" content="22-video private equity masterclass from someone who has raised $400M of equity across 20 years. Built for owners, executives, investors, and aspiring PE professionals." />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --navy:        #0A1628;
+  --navy-mid:    #0d1f38;
+  --navy-light:  #1e3050;
+  --navy-card:   #142844;
+  --gold:        #C9A84C;
+  --gold-warm:   #D6B660;
+  --gold-dark:   #8B6914;
+  --blue:        #85B7EB;
+  --blue-soft:   #A8C5E4;
+  --blue-link:   #185FA5;
+  --grey-text:   #6B8FAF;
+  --white:       #FFFFFF;
+  --off-white:   #F7F3EC;
+  --cream:       #FDF9F0;
+  --mid-grey:    #F4F2EC;
+  --bg-warm:     #ECEAE4;
+  --border:      #E8E6E0;
+  --dark-text:   #1a1a1a;
+  --med-text:    #555555;
+  --light-text:  #888888;
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-warm);
+  color: var(--dark-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  background: var(--bg-warm);
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--navy);
+  font-family: var(--font-serif);
+  font-size: 19px; font-weight: 700;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 26px; height: 26px;
+  background: var(--gold);
+  color: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+}
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--med-text); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--navy); }
+.nav-cta {
+  background: var(--gold); color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 13px; font-weight: 700;
+  padding: 10px 22px; border-radius: 5px;
+  border: none; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: background 0.2s, transform 0.1s;
+}
+.nav-cta:hover { background: var(--gold-warm); transform: translateY(-1px); }
+.nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: var(--navy); padding: 6px;
+}
+.nav-toggle svg { width: 24px; height: 24px; }
+
+/* HERO */
+.hero {
+  background: var(--bg-warm);
+  padding: 56px 0 72px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 44px; font-weight: 700;
+  color: var(--navy);
+  line-height: 1.12;
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+}
+.hero-body {
+  font-size: 15px; color: var(--med-text);
+  line-height: 1.7;
+  margin-bottom: 18px;
+  max-width: 580px;
+}
+.instructor-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 22px;
+  display: flex; align-items: center; gap: 14px;
+  max-width: 540px;
+  margin: 28px 0 22px;
+}
+.instructor-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2c4a6e 0%, #15283f 80%);
+  flex-shrink: 0;
+}
+.instructor-tag {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold-dark); margin-bottom: 2px;
+}
+.instructor-name { font-size: 14px; font-weight: 700; color: var(--dark-text); margin-bottom: 2px; }
+.instructor-meta { font-size: 12px; color: var(--med-text); }
+.audience-pills {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 18px;
+  max-width: 580px;
+}
+.pill {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* PURCHASE CARD */
+.purchase {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+  box-shadow: 0 10px 36px rgba(10,22,40,0.08);
+  position: sticky;
+  top: 88px;
+}
+.purchase-cover {
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(135deg, #1a3a62 0%, #2c5891 50%, #1a3a62 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--white);
+  padding: 24px;
+  position: relative;
+}
+.purchase-cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(201,168,76,0.25), transparent 70%);
+}
+.cover-logo {
+  width: 56px; height: 56px;
+  background: var(--gold); color: var(--navy);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 14px;
+  position: relative; z-index: 1;
+}
+.cover-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 32px; font-weight: 700;
+  text-align: center; line-height: 1.05;
+  letter-spacing: -0.01em;
+  position: relative; z-index: 1;
+}
+.purchase-body { padding: 24px; }
+.purchase-name { font-size: 13px; font-weight: 600; color: var(--med-text); margin-bottom: 6px; }
+.purchase-price {
+  font-family: var(--font-serif);
+  font-size: 38px; font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.btn-enrol {
+  background: var(--gold); color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 14px; font-weight: 700;
+  padding: 14px 22px;
+  border-radius: 6px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  display: block; width: 100%;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.1s;
+  margin-bottom: 18px;
+}
+.btn-enrol:hover { background: var(--gold-warm); transform: translateY(-1px); }
+.purchase-includes {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--light-text);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--border);
+}
+.purchase-list { list-style: none; }
+.purchase-list li {
+  font-size: 12px; color: var(--dark-text);
+  padding: 7px 0;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.purchase-list li::before {
+  content: '✓';
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* SOCIAL PROOF */
+.proof { background: var(--off-white); padding: 56px 0; }
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  align-items: center;
+}
+.proof-num {
+  font-family: var(--font-serif);
+  font-size: 76px; font-weight: 700;
+  color: var(--navy);
+  line-height: 0.95;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.proof-lbl {
+  font-size: 12px; color: var(--med-text);
+  line-height: 1.5;
+  max-width: 220px;
+}
+.proof-testi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.pt-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  padding: 22px;
+}
+.pt-stars { color: var(--gold); letter-spacing: 3px; font-size: 13px; margin-bottom: 12px; }
+.pt-quote {
+  font-size: 13px; color: var(--med-text);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.pt-author {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  background: #EAF1FA;
+  border-radius: 4px;
+}
+.pt-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--blue-link); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  flex-shrink: 0;
+}
+.pt-meta { font-size: 10px; font-weight: 600; color: var(--dark-text); letter-spacing: 0.04em; }
+.pt-meta .role { color: var(--med-text); font-weight: 500; }
+
+/* SECTION HELPERS */
+.section { padding: 80px 0; }
+.section-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--light-text);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 40px; font-weight: 700;
+  color: var(--dark-text);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+/* AUDIENCES */
+.audiences { background: var(--bg-warm); }
+.aud-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+  max-width: 1080px; margin-left: auto; margin-right: auto;
+}
+.aud-card {
+  aspect-ratio: 5 / 4;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #2c4a6e 0%, #15283f 100%);
+  display: flex; align-items: flex-end;
+  padding: 22px;
+  color: var(--white);
+  transition: transform 0.2s;
+}
+.aud-card:hover { transform: translateY(-2px); }
+.aud-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(10,22,40,0.85) 100%);
+}
+.aud-card.c2 { background: linear-gradient(135deg, #3a5a82 0%, #1d3a5e 100%); }
+.aud-card.c3 { background: linear-gradient(135deg, #2a4a72 0%, #15283f 100%); }
+.aud-card.c4 { background: linear-gradient(135deg, #4a5a72 0%, #1d3045 100%); }
+.aud-card.c5 { background: linear-gradient(135deg, #3a4a6e 0%, #1a2840 100%); }
+.aud-body { position: relative; z-index: 1; }
+.aud-name {
+  font-family: var(--font-serif);
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.aud-desc { font-size: 12px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+/* CURRICULUM */
+.curriculum { background: var(--navy); padding: 80px 0; }
+.cur-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px;
+}
+.cur-title {
+  font-family: var(--font-serif);
+  font-size: 40px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.cur-sub {
+  font-size: 14px; color: var(--blue-soft);
+  margin-bottom: 44px;
+  max-width: 580px;
+}
+.modules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.module {
+  background: var(--navy-card);
+  border: 0.5px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  padding: 24px 26px;
+  transition: background 0.2s;
+}
+.module:hover { background: #18304d; }
+.mod-head {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 12px;
+}
+.mod-num {
+  font-family: var(--font-serif);
+  font-size: 14px; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.mod-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--white);
+}
+.mod-desc {
+  font-size: 13px; color: var(--blue-soft);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.mod-meta {
+  font-size: 10px; color: var(--grey-text);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.module--bonus { background: linear-gradient(135deg, #1d3a5e 0%, #0d1f38 100%); border-color: rgba(201,168,76,0.25); }
+.module--bonus .mod-num { color: var(--gold); }
+
+/* BIO */
+.bio { background: var(--bg-warm); padding: 80px 0; }
+.bio-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.bio-photo {
+  aspect-ratio: 4 / 5;
+  background:
+    linear-gradient(180deg, rgba(10,22,40,0) 40%, rgba(10,22,40,0.5) 100%),
+    radial-gradient(ellipse at top, #2c4a6e 0%, #15283f 80%);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.bio-title {
+  font-family: var(--font-serif);
+  font-size: 40px; font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+.bio-body {
+  font-size: 14px; color: var(--med-text);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.bio-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 0.5px solid var(--border);
+}
+.bs-val {
+  font-family: var(--font-serif);
+  font-size: 22px; font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.bs-lbl {
+  font-size: 10px; color: var(--light-text);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* PRICING CTA */
+.cta-band {
+  background: var(--navy);
+  padding: 72px 0;
+  text-align: center;
+}
+.cta-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px;
+}
+.cta-title {
+  font-family: var(--font-serif);
+  font-size: 40px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.cta-sub {
+  font-size: 13px; color: var(--blue-soft);
+  margin-bottom: 32px;
+}
+.cta-btns {
+  display: flex; gap: 14px;
+  justify-content: center; flex-wrap: wrap;
+}
+.btn {
+  font-family: var(--font-sans);
+  font-size: 14px; font-weight: 700;
+  padding: 15px 28px;
+  border-radius: 6px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  line-height: 1.2;
+}
+.btn-gold {
+  background: var(--gold); color: var(--navy);
+  box-shadow: 0 4px 18px rgba(201,168,76,0.32);
+}
+.btn-gold:hover { background: var(--gold-warm); transform: translateY(-1px); }
+.btn-outline-light {
+  background: transparent;
+  border: 1.5px solid var(--blue-soft);
+  color: var(--white);
+}
+.btn-outline-light:hover { background: rgba(133,183,235,0.12); border-color: var(--white); }
+
+/* FAQ */
+.faq { background: var(--off-white); padding: 80px 0; }
+.faq-title {
+  font-family: var(--font-serif);
+  font-size: 36px; font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 44px;
+  letter-spacing: -0.01em;
+}
+.faq-list { max-width: 820px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 0.5px solid var(--border);
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 8px;
+  font-family: var(--font-sans);
+  font-size: 15px; font-weight: 600;
+  color: var(--dark-text);
+  text-align: left;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--gold-dark); }
+.faq-q .plus {
+  font-size: 20px; font-weight: 400;
+  color: var(--gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.faq-item.open .faq-q .plus { transform: rotate(45deg); }
+.faq-a {
+  display: none;
+  padding: 0 8px 22px;
+  font-size: 14px; color: var(--med-text);
+  line-height: 1.7;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* FOOTER */
+.footer { background: var(--navy); padding: 64px 0 28px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 48px;
+}
+.f-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 20px; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.f-tagline {
+  font-size: 13px; color: var(--blue-soft);
+  line-height: 1.7;
+  max-width: 320px;
+}
+.f-col-title {
+  font-size: 11px; font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 18px;
+}
+.f-link {
+  font-size: 13px; color: var(--blue-soft);
+  display: block; margin-bottom: 10px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.f-link:hover { color: var(--white); }
+.footer-bot {
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+  padding-top: 22px;
+  font-size: 11px; color: var(--grey-text);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-title { font-size: 36px; }
+  .purchase { position: static; max-width: 460px; margin: 0 auto; }
+
+  .proof-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+  .proof-lbl { margin: 0 auto; }
+  .proof-testi { grid-template-columns: 1fr 1fr; }
+
+  .aud-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .modules { grid-template-columns: 1fr; }
+
+  .bio-grid { grid-template-columns: 1fr; gap: 40px; }
+  .bio-photo { max-width: 360px; margin: 0 auto; }
+  .bio-title { font-size: 32px; text-align: center; }
+  .bio-stats { grid-template-columns: repeat(2, 1fr); }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 20px; }
+  .nav-inner { padding: 14px 20px; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--bg-warm); flex-direction: column; gap: 0;
+    padding: 12px 0; border-top: 0.5px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 14px 20px; }
+  .nav-toggle { display: inline-flex; }
+
+  .hero { padding: 40px 0 56px; }
+  .hero-title { font-size: 30px; }
+  .hero-body { font-size: 14px; }
+  .audience-pills .pill { font-size: 9px; padding: 7px 10px; }
+
+  .proof { padding: 44px 0; }
+  .proof-num { font-size: 60px; }
+  .proof-testi { grid-template-columns: 1fr; }
+
+  .section { padding: 56px 0; }
+  .section-title { font-size: 28px; }
+
+  .aud-grid { grid-template-columns: 1fr; }
+
+  .curriculum { padding: 56px 0; }
+  .cur-title { font-size: 30px; }
+
+  .bio { padding: 56px 0; }
+  .bio-title { font-size: 28px; }
+
+  .cta-band { padding: 56px 0; }
+  .cta-title { font-size: 28px; }
+  .cta-btns .btn { width: 100%; }
+
+  .faq { padding: 56px 0; }
+  .faq-title { font-size: 26px; }
+
+  .footer { padding: 48px 0 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <span class="logo-mark">MR</span>
+      Mark Richardson
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#instructor">Instructor</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="nav-cta" href="#enrol">Enrol now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-title">
+          Learn the essentials of private equity in this masterclass from someone who has raised $400M of equity across 20 years.
+        </h1>
+        <p class="hero-body">
+          Whether you're a business owner, corporate executive, investor, or aspiring professional looking to break into the industry — this 22-video self-paced course will give you a strong fundamental understanding of the fascinating world of private equity.
+        </p>
+        <div class="instructor-card">
+          <div class="instructor-avatar"></div>
+          <div>
+            <div class="instructor-tag">Your instructor</div>
+            <div class="instructor-name">Mark Richardson</div>
+            <div class="instructor-meta">Ex-Bain &amp; Company · Wolseley Private Equity</div>
+          </div>
+        </div>
+        <div class="audience-pills">
+          <span class="pill">Business owners</span>
+          <span class="pill">Corporate executives</span>
+          <span class="pill">Investors &amp; LPs</span>
+          <span class="pill">Aspiring PE professionals</span>
+        </div>
+      </div>
+      <aside class="purchase" id="enrol">
+        <div class="purchase-cover">
+          <div class="cover-logo">MR</div>
+          <div class="cover-eyebrow">The Essentials of</div>
+          <div class="cover-title">Private<br>Equity</div>
+        </div>
+        <div class="purchase-body">
+          <div class="purchase-name">Private Equity Masterclass</div>
+          <div class="purchase-price">$99</div>
+          <a class="btn-enrol" href="#">Enrol now</a>
+          <div class="purchase-includes">What's included</div>
+          <ul class="purchase-list">
+            <li>22 self-paced video lessons</li>
+            <li>5.5 hours of total runtime</li>
+            <li>Downloadable workbooks</li>
+            <li>PE glossary &amp; reference deck</li>
+            <li>Lifetime access · All updates</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof" id="testimonials">
+  <div class="container">
+    <div class="proof-grid">
+      <div>
+        <div class="proof-num">250+</div>
+        <div class="proof-lbl">executives and professionals have trained with Mark</div>
+      </div>
+      <div class="proof-testi">
+        <div class="pt-card">
+          <div class="pt-stars">★★★★★</div>
+          <p class="pt-quote">"Mark cut through six months of internal debate in two conversations. The clarity he brings to a capital decision is rare."</p>
+          <div class="pt-author">
+            <div class="pt-avatar">GL</div>
+            <div class="pt-meta">GEN LUCAS · CEO, <span class="role">[COMPANY]</span></div>
+          </div>
+        </div>
+        <div class="pt-card">
+          <div class="pt-stars">★★★★★</div>
+          <p class="pt-quote">"Mark cut through six months of internal debate in two conversations. The clarity he brings to a capital decision is rare."</p>
+          <div class="pt-author">
+            <div class="pt-avatar">GL</div>
+            <div class="pt-meta">GEN LUCAS · CEO, <span class="role">[COMPANY]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="section audiences">
+  <div class="container">
+    <div class="section-eyebrow">Who is this for</div>
+    <h2 class="section-title">Five audiences, one foundation</h2>
+    <div class="aud-grid">
+      <div class="aud-card c1">
+        <div class="aud-body">
+          <div class="aud-name">Business owners</div>
+          <div class="aud-desc">Considering a sale, raise, or partner.</div>
+        </div>
+      </div>
+      <div class="aud-card c2">
+        <div class="aud-body">
+          <div class="aud-name">Executives</div>
+          <div class="aud-desc">Working alongside a PE-owned business.</div>
+        </div>
+      </div>
+      <div class="aud-card c3">
+        <div class="aud-body">
+          <div class="aud-name">Investors</div>
+          <div class="aud-desc">Allocating to private markets.</div>
+        </div>
+      </div>
+      <div class="aud-card c4">
+        <div class="aud-body">
+          <div class="aud-name">Boards</div>
+          <div class="aud-desc">Sharpening their fiduciary lens.</div>
+        </div>
+      </div>
+      <div class="aud-card c5">
+        <div class="aud-body">
+          <div class="aud-name">Aspiring PE</div>
+          <div class="aud-desc">Building toward a career in PE.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+  <div class="container">
+    <div class="cur-eyebrow">What you'll learn</div>
+    <h2 class="cur-title">22 videos · 5 modules · 5.5 hours</h2>
+    <p class="cur-sub">Mark's understanding of full PE strategy.</p>
+    <div class="modules">
+      <div class="module">
+        <div class="mod-head">
+          <div class="mod-num">01</div>
+          <div class="mod-title">The PE landscape</div>
+        </div>
+        <p class="mod-desc">How funds raise, who LPs are, what GPs actually do.</p>
+        <div class="mod-meta">4 videos · 55 min</div>
+      </div>
+      <div class="module">
+        <div class="mod-head">
+          <div class="mod-num">02</div>
+          <div class="mod-title">Deal sourcing &amp; origination</div>
+        </div>
+        <p class="mod-desc">How transactions find their way to a partner desk.</p>
+        <div class="mod-meta">4 videos · 60 min</div>
+      </div>
+      <div class="module">
+        <div class="mod-head">
+          <div class="mod-num">03</div>
+          <div class="mod-title">Diligence &amp; valuation</div>
+        </div>
+        <p class="mod-desc">What buyers really care about — and why.</p>
+        <div class="mod-meta">5 videos · 75 min</div>
+      </div>
+      <div class="module">
+        <div class="mod-head">
+          <div class="mod-num">04</div>
+          <div class="mod-title">Structuring &amp; deal mechanics</div>
+        </div>
+        <p class="mod-desc">Capital stack, terms, alignment, and closing.</p>
+        <div class="mod-meta">4 videos · 65 min</div>
+      </div>
+      <div class="module">
+        <div class="mod-head">
+          <div class="mod-num">05</div>
+          <div class="mod-title">Value creation &amp; exit</div>
+        </div>
+        <p class="mod-desc">The hold period, value creation plan, and exit options.</p>
+        <div class="mod-meta">5 videos · 75 min</div>
+      </div>
+      <div class="module module--bonus">
+        <div class="mod-head">
+          <div class="mod-num">Bonus</div>
+          <div class="mod-title">Practitioner workbooks</div>
+        </div>
+        <p class="mod-desc">Downloadable models, glossary, and reference cards.</p>
+        <div class="mod-meta">PDF · Lifetime updates</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio" id="instructor">
+  <div class="container">
+    <div class="bio-grid">
+      <div class="bio-photo">Mark Richardson · Portrait</div>
+      <div>
+        <h2 class="bio-title">25 years. $400M raised.<br>$1B invested. 11 successful exits.</h2>
+        <p class="bio-body">
+          After 12 years as a Partner at Bain &amp; Company and 25 years founding and leading Wolseley Private Equity, I've raised over $400M in equity, invested $1 billion, and completed 11 successful exits.
+        </p>
+        <p class="bio-body">
+          Those decades of experience are what I bring to founders and owners exploring capital raising, an exit, or the next stage of growth — and what I've distilled into this course.
+        </p>
+        <div class="bio-stats">
+          <div><div class="bs-val">$400M</div><div class="bs-lbl">Equity raised</div></div>
+          <div><div class="bs-val">$1B</div><div class="bs-lbl">Capital invested</div></div>
+          <div><div class="bs-val">11</div><div class="bs-lbl">Successful exits</div></div>
+          <div><div class="bs-val">50+</div><div class="bs-lbl">Bolt-on M&amp;A</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING CTA -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-eyebrow">Enrol</div>
+    <h2 class="cta-title">One-time payment · lifetime access</h2>
+    <p class="cta-sub">$99 USD · 14-day money-back guarantee</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="#enrol">Enrol now — $99</a>
+      <a class="btn btn-outline-light" href="#">Watch the trailer</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="faq-title">Things people ask before enrolling</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">How long will the course take to complete?<span class="plus">+</span></button>
+        <div class="faq-a">5.5 hours of video, plus time for the workbooks and reference material. Most students work through it over 2–3 weeks at their own pace, but you have lifetime access so there's no deadline.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">I have no PE background — is this for me?<span class="plus">+</span></button>
+        <div class="faq-a">Yes. The course is built from first principles. We start with what private equity actually is and how funds work before moving into deals, diligence, value creation, and exits.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I'm already working in PE?<span class="plus">+</span></button>
+        <div class="faq-a">It's still useful. The course is designed to give you a complete, structured mental model of the industry — particularly valuable if you've worked in one part of the cycle and want to understand the rest.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer refunds?<span class="plus">+</span></button>
+        <div class="faq-a">Yes. 14-day money-back guarantee, no questions asked.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will I get future updates?<span class="plus">+</span></button>
+        <div class="faq-a">Yes. Lifetime access includes all future updates and additions to the course at no extra cost.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can my team enrol together?<span class="plus">+</span></button>
+        <div class="faq-a">For team and workshop enquiries, contact Mark directly. Group pricing and bespoke in-house workshops are available.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand">
+          <span class="logo-mark">MR</span>
+          Mark Richardson
+        </div>
+        <p class="f-tagline">Advisor to mid-market founders, executives, and business owners.</p>
+      </div>
+      <div>
+        <div class="f-col-title">Work with me</div>
+        <a class="f-link" href="index.html#advisory">Capital raising</a>
+        <a class="f-link" href="index.html#advisory">Exit advisory</a>
+        <a class="f-link" href="index.html#advisory">CEO coaching</a>
+        <a class="f-link" href="index.html#advisory">Workshops</a>
+      </div>
+      <div>
+        <div class="f-col-title">Learn</div>
+        <a class="f-link" href="course.html">Online course</a>
+        <a class="f-link" href="index.html">Free guide</a>
+        <a class="f-link" href="#">Insights</a>
+        <a class="f-link" href="#">Speaking</a>
+      </div>
+      <div>
+        <div class="f-col-title">Connect</div>
+        <a class="f-link" href="https://www.youtube.com/@TheEssentialsofPrivateEquity" target="_blank" rel="noopener">YouTube</a>
+        <a class="f-link" href="https://www.linkedin.com/in/mark-richardson-4929441b/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bot">© 2026 Mark Richardson. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') links.classList.remove('open');
+  });
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>

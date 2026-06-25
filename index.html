@@ -3,98 +3,88 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mark Richardson — Homepage Wireframe v1.0</title>
+<title>Mark Richardson — Capital Raising Advisor &amp; Private Equity Educator</title>
+<meta name="description" content="If you are serious about learning how to raise capital or engage with private equity, Mark Richardson will help you get informed, prepared, and take control." />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-
-/* ============================================
-   DESIGN TOKENS
-   ============================================ */
 :root {
   --navy:        #0A1628;
   --navy-mid:    #0d1f38;
   --navy-light:  #1e3050;
+  --navy-card:   #142844;
   --gold:        #C9A84C;
+  --gold-warm:   #D6B660;
   --gold-dark:   #8B6914;
   --blue:        #85B7EB;
+  --blue-soft:   #A8C5E4;
   --blue-dark:   #378ADD;
   --blue-link:   #185FA5;
   --grey-text:   #6B8FAF;
   --white:       #FFFFFF;
   --off-white:   #F7F3EC;
+  --cream:       #FDF9F0;
   --mid-grey:    #F4F2EC;
+  --bg-warm:     #ECEAE4;
   --border:      #E8E6E0;
   --dark-text:   #1a1a1a;
   --med-text:    #555555;
   --light-text:  #888888;
-  --green:       #3B6D11;
   --font-serif:  'Playfair Display', Georgia, serif;
   --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: var(--font-sans);
-  background: #ECEAE4;
+  background: var(--bg-warm);
   color: var(--dark-text);
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
 }
+
+img { max-width: 100%; display: block; }
+
+.container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 
 /* ============================================
-   SECTION LABELS & BRIEF PANELS
-   ============================================ */
-.section-wrap { margin-bottom: 0; }
-
-.section-tag {
-  font-family: var(--font-sans);
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--light-text);
-  padding: 20px 24px 8px;
-  display: flex; align-items: center; gap: 12px;
-  background: #ECEAE4;
-}
-.section-tag::after {
-  content: ''; flex: 1; height: 0.5px; background: #C8C5BE;
-}
-
-.brief {
-  background: #FDF9F0;
-  border-left: 4px solid var(--gold);
-  padding: 14px 20px;
-  font-size: 11px; line-height: 1.65;
-  color: var(--med-text);
-}
-.brief strong { color: var(--gold-dark); font-weight: 600; margin-right: 4px; }
-.brief .brief-row { display: flex; gap: 8px; margin-bottom: 5px; align-items: flex-start; }
-.brief .brief-row:last-child { margin-bottom: 0; }
-.brief .bk { font-weight: 600; color: var(--gold-dark); min-width: 120px; flex-shrink: 0; }
-.brief .bv { color: var(--med-text); }
-
-/* ============================================
-   S1 — NAVIGATION
+   NAVIGATION
    ============================================ */
 .nav {
-  display: flex; align-items: center;
-  justify-content: space-between;
-  padding: 18px 60px;
   background: var(--navy);
-  border-bottom: 0.5px solid var(--navy-light);
   position: sticky; top: 0; z-index: 100;
+  border-bottom: 0.5px solid rgba(255,255,255,0.06);
+}
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex; align-items: center; justify-content: space-between;
 }
 .nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--white);
   font-family: var(--font-serif);
-  font-size: 22px; font-weight: 700;
-  color: var(--white); letter-spacing: 0.01em;
+  font-size: 20px; font-weight: 700;
   text-decoration: none;
+  letter-spacing: 0.01em;
 }
-.nav-links { display: flex; gap: 36px; list-style: none; }
+.logo-mark {
+  width: 28px; height: 28px;
+  background: var(--gold);
+  color: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+}
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
 .nav-links a {
   font-size: 13px; font-weight: 500;
-  color: var(--blue); text-decoration: none;
+  color: var(--blue-soft); text-decoration: none;
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--white); }
@@ -102,1065 +92,1031 @@ body {
   background: var(--gold); color: var(--navy);
   font-family: var(--font-sans);
   font-size: 13px; font-weight: 700;
-  padding: 10px 24px; border-radius: 5px;
+  padding: 10px 22px; border-radius: 5px;
   border: none; cursor: pointer;
+  text-decoration: none; display: inline-block;
   letter-spacing: 0.01em;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.1s;
 }
-.nav-cta:hover { background: #b8963e; }
+.nav-cta:hover { background: var(--gold-warm); transform: translateY(-1px); }
+.nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: var(--white); padding: 6px;
+}
+.nav-toggle svg { width: 24px; height: 24px; }
 
 /* ============================================
-   S2 — HERO
+   HERO
    ============================================ */
 .hero {
   background: var(--navy);
+  position: relative;
   overflow: hidden;
 }
 .hero-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 60px 32px 64px;
   display: grid;
-  grid-template-columns: 1fr 420px;
-  min-height: 660px;
-}
-.hero-left {
-  padding: 64px 60px 52px;
-  display: flex; flex-direction: column;
-  justify-content: space-between;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 56px;
+  align-items: center;
+  min-height: 540px;
 }
 .hero-eyebrow {
   font-size: 11px; font-weight: 700;
   letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 12px;
+  color: var(--gold); margin-bottom: 18px;
 }
 .hero-name {
   font-family: var(--font-serif);
-  font-size: 52px; font-weight: 700;
+  font-size: 56px; font-weight: 700;
   color: var(--white); line-height: 1.05;
-  margin-bottom: 18px;
+  margin-bottom: 26px;
+  letter-spacing: -0.01em;
 }
-.hero-divider {
-  width: 56px; height: 3px;
-  background: var(--gold);
-  border-radius: 2px; margin-bottom: 26px;
-}
-.hero-headline {
+.hero-lead {
   font-family: var(--font-serif);
-  font-size: 26px; font-weight: 500;
-  color: var(--white); line-height: 1.48;
-  margin-bottom: 22px; max-width: 540px;
+  font-size: 21px; font-weight: 500;
+  color: var(--white); line-height: 1.45;
+  margin-bottom: 24px;
+  max-width: 580px;
 }
-.hero-headline .gold { color: var(--gold); font-weight: 700; }
-.hero-subtext {
-  font-size: 14px; color: var(--blue);
-  line-height: 1.85; margin-bottom: 34px;
-  max-width: 500px;
+.hero-lead .gold { color: var(--gold); font-weight: 700; }
+.hero-body {
+  font-size: 14px; color: var(--blue-soft);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  max-width: 560px;
 }
-
-/* CTA BUTTONS */
-.hero-btns { display: flex; gap: 14px; max-width: 500px; }
-.btn-gold {
-  flex: 1;
-  background: var(--gold); color: #000000;
+.hero-body + .hero-body { margin-bottom: 32px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
   font-family: var(--font-sans);
   font-size: 14px; font-weight: 700;
-  padding: 16px 20px; border-radius: 8px;
-  border: none; cursor: pointer; text-align: center;
-  box-shadow: 0 4px 18px rgba(201,168,76,0.4);
-  transition: background 0.2s, transform 0.1s;
+  padding: 15px 26px;
+  border-radius: 6px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  letter-spacing: 0.01em;
   line-height: 1.2;
 }
-.btn-gold:hover { background: #b8963e; transform: translateY(-1px); }
-.btn-outline {
-  flex: 1;
+.btn-gold {
+  background: var(--gold); color: var(--navy);
+  box-shadow: 0 4px 18px rgba(201,168,76,0.32);
+}
+.btn-gold:hover { background: var(--gold-warm); transform: translateY(-1px); }
+.btn-outline-light {
   background: transparent;
-  border: 2px solid var(--blue);
-  color: var(--blue);
-  font-family: var(--font-sans);
-  font-size: 14px; font-weight: 600;
-  padding: 16px 20px; border-radius: 8px;
-  cursor: pointer; text-align: center;
-  transition: background 0.2s;
-  line-height: 1.2;
+  border: 1.5px solid var(--blue-soft);
+  color: var(--white);
 }
-.btn-outline:hover { background: rgba(133,183,235,0.1); }
+.btn-outline-light:hover { background: rgba(133,183,235,0.12); border-color: var(--white); }
+.btn-outline-dark {
+  background: transparent;
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+}
+.btn-outline-dark:hover { background: rgba(10,22,40,0.06); }
 
-/* STAT BAR */
-.hero-stats {
-  display: flex; gap: 36px;
-  padding-top: 28px;
-  border-top: 0.5px solid rgba(201,168,76,0.25);
-  margin-top: 30px; flex-wrap: wrap;
-}
-.stat-val {
-  font-size: 28px; font-weight: 700;
-  color: var(--gold); line-height: 1;
-}
-.stat-lbl {
-  font-size: 10px; color: var(--grey-text);
-  margin-top: 5px; text-transform: uppercase;
-  letter-spacing: 0.07em;
-}
-
-/* PHOTO COLUMN */
+/* HERO PHOTO */
 .hero-photo {
   position: relative;
-  background: var(--navy-mid);
+  aspect-ratio: 4 / 5;
+  max-height: 540px;
+  border-radius: 4px;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at top, #1d3a5e 0%, #0d1f38 70%),
+    var(--navy-mid);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(10,22,40,0.7) 100%);
+  pointer-events: none;
 }
 .hero-photo img {
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center top;
-  display: block;
+  object-position: center 15%;
 }
-.photo-placeholder {
-  width: 100%; height: 100%;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 10px;
-  background: var(--navy-mid);
+.hero-photo-fallback {
+  width: 86%; aspect-ratio: 1;
+  margin-bottom: -10%;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(201,168,76,0.18), transparent 60%),
+    linear-gradient(180deg, #2c4a6e 0%, #15283f 100%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.25);
+  font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+  text-align: center;
+  position: relative;
 }
-.photo-placeholder-icon {
-  font-size: 48px; opacity: 0.3;
+
+/* STATS BAR */
+.stats {
+  background: var(--navy);
+  border-top: 0.5px solid rgba(201,168,76,0.25);
 }
-.photo-placeholder-text {
-  font-size: 12px; color: var(--blue);
-  text-align: center; line-height: 1.6;
-  padding: 0 20px;
+.stats-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  text-align: center;
 }
-.photo-fade-left {
-  position: absolute; top:0; left:0; bottom:0; width:100px;
-  background: linear-gradient(to right, var(--navy), transparent);
-  z-index: 1; pointer-events: none;
+.stat-val {
+  font-family: var(--font-serif);
+  font-size: 38px; font-weight: 700;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
 }
-.photo-fade-top {
-  position: absolute; top:0; left:0; right:0; height:70px;
-  background: linear-gradient(to bottom, var(--navy), transparent);
-  z-index: 1; pointer-events: none;
-}
-.photo-gold-bar {
-  position: absolute; top:0; right:0; bottom:0; width:6px;
-  background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
-  z-index: 2;
+.stat-lbl {
+  font-size: 11px; color: var(--blue-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
 }
 
 /* ============================================
-   S3 — CREDIBILITY BAR
+   CREDIBILITY BAR
    ============================================ */
-.cred-bar {
-  background: var(--mid-grey);
-  padding: 24px 60px;
+.cred {
+  background: var(--off-white);
+  padding: 36px 0 40px;
   border-top: 0.5px solid var(--border);
   border-bottom: 0.5px solid var(--border);
 }
 .cred-label {
   font-size: 10px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.12em;
+  text-transform: uppercase; letter-spacing: 0.16em;
   color: var(--light-text);
-  text-align: center; margin-bottom: 16px;
+  text-align: center; margin-bottom: 22px;
 }
 .cred-logos {
-  display: flex; gap: 10px;
-  justify-content: center; flex-wrap: wrap;
+  display: flex; gap: 48px;
+  justify-content: center; align-items: center; flex-wrap: wrap;
+  max-width: 1100px; margin: 0 auto; padding: 0 32px;
 }
-.cred-pill {
-  font-size: 12px; font-weight: 600;
-  padding: 8px 20px; border-radius: 4px;
-  background: var(--white); color: #444;
-  border: 0.5px solid var(--border);
-  letter-spacing: 0.01em;
-  /* DEVELOPER NOTE: Replace with actual org logo images once permissions obtained */
-}
-
-/* ============================================
-   S4 — AUDIENCE ROUTING
-   ============================================ */
-.routing {
-  background: var(--white);
-  border-top: 0.5px solid var(--border);
-  border-bottom: 0.5px solid var(--border);
-}
-.routing-header {
-  padding: 36px 60px 24px;
-  border-bottom: 0.5px solid var(--border);
-  background: var(--mid-grey);
-}
-.routing-title {
+.cred-logo {
   font-family: var(--font-serif);
-  font-size: 24px; font-weight: 600;
-  color: var(--dark-text); margin-bottom: 6px;
+  font-size: 18px; font-weight: 700;
+  color: #4a5a6b;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  white-space: nowrap;
 }
-.routing-sub { font-size: 14px; color: var(--med-text); }
-.routing-grid { display: grid; grid-template-columns: repeat(3,1fr); }
-.r-card {
-  padding: 32px 36px;
-  border-right: 0.5px solid var(--border);
-  transition: background 0.2s;
-}
-.r-card:last-child { border-right: none; }
-.r-card:hover { background: var(--mid-grey); }
-.r-icon {
-  width: 44px; height: 44px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; margin-bottom: 16px;
-}
-.r-title {
-  font-size: 16px; font-weight: 700;
-  color: var(--dark-text); margin-bottom: 10px;
-}
-.r-desc {
-  font-size: 13px; color: var(--med-text);
-  line-height: 1.65; margin-bottom: 16px;
-}
-.r-link {
-  font-size: 13px; font-weight: 700;
-  color: var(--blue-link); text-decoration: none;
-}
-.r-link:hover { text-decoration: underline; }
-
-/* ============================================
-   S5 — COURSE FUNNEL
-   ============================================ */
-.course { background: var(--navy); }
-.course-inner {
-  padding: 60px 60px;
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 52px; align-items: start;
-}
-.course-badge {
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 12px;
-}
-.course-title {
-  font-family: var(--font-serif);
-  font-size: 32px; font-weight: 700;
-  color: var(--white); margin-bottom: 10px; line-height: 1.2;
-}
-.course-meta {
-  font-size: 13px; color: var(--blue);
-  margin-bottom: 18px; letter-spacing: 0.02em;
-}
-.course-desc {
-  font-size: 14px; color: var(--grey-text);
-  line-height: 1.75; margin-bottom: 32px;
-  max-width: 520px;
-}
-.course-modules {
-  display: grid; grid-template-columns: repeat(5,1fr);
-  gap: 8px;
-}
-.mod {
-  background: var(--navy-light);
-  border: 0.5px solid rgba(255,255,255,0.07);
-  border-radius: 6px; padding: 12px 10px;
-}
-.mod-num {
-  font-size: 10px; color: var(--grey-text);
-  margin-bottom: 4px; text-transform: uppercase;
+.cred-logo.sans {
+  font-family: var(--font-sans);
+  font-size: 14px;
   letter-spacing: 0.06em;
 }
-.mod-title {
-  font-size: 11px; font-weight: 600;
-  color: var(--white); line-height: 1.3;
-}
-
-/* COURSE RIGHT */
-.video-thumb {
-  background: var(--navy-light);
-  border-radius: 10px; height: 190px;
-  display: flex; align-items: center; justify-content: center;
-  border: 0.5px solid rgba(255,255,255,0.08);
-  margin-bottom: 22px; cursor: pointer;
-  transition: background 0.2s;
-}
-.video-thumb:hover { background: #243d5c; }
-.play-btn {
-  width: 56px; height: 56px; border-radius: 50%;
-  background: var(--gold);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 20px rgba(201,168,76,0.5);
-}
-.play-arrow {
-  width:0; height:0;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
-  border-left: 19px solid var(--navy);
-  margin-left: 4px;
-}
-.course-price {
-  font-size: 36px; font-weight: 700;
-  color: var(--gold); margin-bottom: 4px; line-height: 1;
-}
-.course-price span {
-  font-size: 16px; color: var(--blue); font-weight: 400;
-  margin-left: 6px;
-}
-.course-price-note {
-  font-size: 12px; color: var(--grey-text);
-  margin-bottom: 18px;
-}
-.btn-enrol {
-  background: var(--gold); color: var(--navy);
-  font-family: var(--font-sans);
-  font-size: 16px; font-weight: 700;
-  padding: 16px; border-radius: 8px;
-  border: none; cursor: pointer;
-  display: block; width: 100%;
-  text-align: center; margin-bottom: 10px;
-  box-shadow: 0 4px 20px rgba(201,168,76,0.45);
-  transition: background 0.2s;
-}
-.btn-enrol:hover { background: #b8963e; }
-.course-trust {
-  font-size: 11px; color: var(--grey-text);
-  text-align: center; line-height: 1.6;
-}
+.cred-logo .amp { font-weight: 400; }
 
 /* ============================================
-   S6 — TESTIMONIALS
+   SECTION HELPERS
    ============================================ */
-.testi {
-  background: var(--mid-grey);
-  border-top: 0.5px solid var(--border);
-  border-bottom: 0.5px solid var(--border);
-}
-.testi-header {
-  padding: 44px 60px 28px;
-  display: flex; align-items: center; gap: 20px;
-  border-bottom: 0.5px solid var(--border);
-}
-.testi-num {
-  font-size: 52px; font-weight: 700;
-  color: var(--blue-link); line-height: 1;
-}
-.testi-label {
-  font-size: 15px; color: var(--med-text);
-  max-width: 220px; line-height: 1.5;
-}
-.testi-grid {
-  display: grid; grid-template-columns: repeat(3,1fr);
-}
-.t-card {
-  padding: 30px 36px;
-  border-right: 0.5px solid var(--border);
-  background: var(--white);
-}
-.t-card:last-child { border-right: none; }
-.t-stars {
-  color: var(--gold); font-size: 14px;
-  margin-bottom: 12px; letter-spacing: 2px;
-}
-.t-quote {
-  font-size: 13px; color: var(--med-text);
-  line-height: 1.7; margin-bottom: 16px;
-  font-style: italic;
-}
-.t-avatar {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: var(--grey-text);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px; color: var(--white); font-weight: 700;
-  margin-bottom: 8px;
-  /* DEVELOPER NOTE: Replace with actual headshot photos */
-}
-.t-name { font-size: 13px; font-weight: 700; color: var(--dark-text); }
-.t-role { font-size: 12px; color: var(--light-text); margin-top: 2px; }
-
-/* ============================================
-   S7 — ADVISORY + 4 E'S
-   ============================================ */
-.advisory { background: var(--navy); }
-.advisory-header { padding: 56px 60px 36px; }
-.adv-eyebrow {
+.section { padding: 80px 0; }
+.section-eyebrow {
   font-size: 11px; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 12px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--light-text);
+  text-align: center;
+  margin-bottom: 14px;
 }
-.adv-title {
+.section-title {
   font-family: var(--font-serif);
-  font-size: 32px; font-weight: 700;
-  color: var(--white); margin-bottom: 14px;
+  font-size: 40px; font-weight: 700;
+  color: var(--dark-text);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
 }
-.adv-sub {
-  font-size: 14px; color: var(--blue);
-  line-height: 1.75; max-width: 620px;
+.section-title .gold { color: var(--gold); font-style: italic; font-weight: 500; }
+
+/* ============================================
+   WHERE ARE YOU HEADED — 3 CARDS
+   ============================================ */
+.headed { background: var(--bg-warm); }
+.headed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 48px;
 }
-.four-e {
-  display: grid; grid-template-columns: repeat(4,1fr);
-  border-top: 0.5px solid var(--navy-light);
-  border-bottom: 0.5px solid var(--navy-light);
+.path-card {
+  background: var(--white);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  border: 0.5px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.path-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.path-tag {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--gold-dark);
+  padding: 16px 22px 0;
+}
+.path-title {
+  font-family: var(--font-serif);
+  font-size: 22px; font-weight: 700;
+  color: var(--dark-text);
+  padding: 8px 22px 16px;
+  line-height: 1.3;
+  min-height: 90px;
+}
+.path-img {
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(135deg, rgba(10,22,40,0.55), rgba(10,22,40,0.25)),
+    linear-gradient(45deg, #2c4a6e 0%, #4d6a8e 50%, #2c4a6e 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.path-img--workshop {
+  background:
+    linear-gradient(135deg, rgba(10,22,40,0.5), rgba(10,22,40,0.2)),
+    linear-gradient(45deg, #4a5a6e 0%, #6e7d92 50%, #3d4d62 100%);
+}
+.path-img--course {
+  background:
+    linear-gradient(135deg, rgba(10,22,40,0.5), rgba(10,22,40,0.2)),
+    linear-gradient(135deg, #1a3a62 0%, #2c5891 50%, #1a3a62 100%);
+}
+.path-body {
+  padding: 18px 22px 22px;
+  flex: 1;
+  display: flex; flex-direction: column;
+}
+.path-desc {
+  font-size: 13px; color: var(--med-text);
+  line-height: 1.65; flex: 1; margin-bottom: 18px;
+}
+.path-link {
+  font-size: 13px; font-weight: 700;
+  color: var(--blue-link);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.path-link:hover { text-decoration: underline; }
+
+/* ============================================
+   THE 4 E'S — NAVY SECTION
+   ============================================ */
+.method {
+  background: var(--navy);
+  padding: 80px 0;
+}
+.method-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px;
+}
+.method-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.method-title {
+  font-family: var(--font-serif);
+  font-size: 44px; font-weight: 700;
+  color: var(--white); line-height: 1.1;
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+}
+.method-text {
+  font-size: 14px; color: var(--blue-soft);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.es-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 .e-card {
-  padding: 30px 32px;
-  border-right: 0.5px solid var(--navy-light);
-  background: var(--navy-mid);
+  background: var(--navy-card);
+  padding: 24px;
+  border-radius: 4px;
+  border: 0.5px solid rgba(255,255,255,0.06);
 }
-.e-card:last-child { border-right: none; }
 .e-num {
-  font-size: 30px; font-weight: 700;
-  color: var(--gold); margin-bottom: 6px;
   font-family: var(--font-serif);
+  font-size: 18px; font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
 }
-.e-title {
+.e-name {
   font-size: 16px; font-weight: 700;
   color: var(--white); margin-bottom: 8px;
+  letter-spacing: 0.01em;
 }
 .e-desc {
-  font-size: 13px; color: var(--grey-text);
+  font-size: 12px; color: var(--blue-soft);
   line-height: 1.6;
 }
-.svc-grid { display: grid; grid-template-columns: 1fr 1fr; }
-.svc-card {
-  padding: 36px 40px;
-  border-right: 0.5px solid var(--navy-light);
-  background: var(--navy);
-}
-.svc-card:last-child { border-right: none; }
-.svc-type {
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: #6DBF5E; margin-bottom: 10px;
-}
-.svc-title {
-  font-family: var(--font-serif);
-  font-size: 20px; font-weight: 700;
-  color: var(--white); margin-bottom: 10px;
-}
-.svc-desc {
-  font-size: 13px; color: var(--blue);
-  line-height: 1.7; margin-bottom: 20px;
-}
-.btn-apply {
-  font-size: 13px; font-weight: 600;
-  border: 1.5px solid var(--blue);
-  padding: 11px 22px; border-radius: 6px;
-  color: var(--blue); background: transparent;
-  cursor: pointer; display: inline-block;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-.btn-apply:hover { background: rgba(133,183,235,0.1); }
 
 /* ============================================
-   S8 — YOUTUBE / CONTENT HUB
+   TESTIMONIALS
    ============================================ */
-.yt-section {
-  background: var(--white);
-  border-top: 0.5px solid var(--border);
-  border-bottom: 0.5px solid var(--border);
+.testi { background: var(--bg-warm); padding: 72px 0; }
+.testi-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px; align-items: center;
+  margin-bottom: 44px;
 }
-.yt-header {
-  padding: 32px 60px 22px;
-  display: flex; justify-content: space-between;
-  align-items: center;
-  border-bottom: 0.5px solid var(--border);
-  background: var(--mid-grey);
-}
-.yt-title {
+.testi-num {
   font-family: var(--font-serif);
-  font-size: 22px; font-weight: 600;
+  font-size: 96px; font-weight: 700;
+  color: var(--navy);
+  line-height: 0.95;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.testi-lbl {
+  font-size: 12px; color: var(--med-text);
+  line-height: 1.6;
+}
+.testi-h {
+  font-family: var(--font-serif);
+  font-size: 36px; font-weight: 700;
   color: var(--dark-text);
+  line-height: 1.2;
+  text-align: right;
+  letter-spacing: -0.01em;
 }
-.yt-link {
-  font-size: 13px; font-weight: 700;
-  color: var(--blue-link); text-decoration: none;
+.testi-h .gold { color: var(--gold); font-style: italic; font-weight: 500; }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
-.yt-link:hover { text-decoration: underline; }
-.yt-grid { display: grid; grid-template-columns: repeat(3,1fr); }
-.yt-card {
-  border-right: 0.5px solid var(--border);
+.t-card {
   background: var(--white);
-  transition: background 0.2s; cursor: pointer;
+  padding: 28px;
+  border-radius: 4px;
+  border: 0.5px solid var(--border);
+  display: flex; flex-direction: column;
 }
-.yt-card:last-child { border-right: none; }
-.yt-card:hover { background: var(--mid-grey); }
-.yt-thumb {
-  height: 150px; background: #E0DDD6;
+.t-stars { color: var(--gold); letter-spacing: 3px; font-size: 14px; margin-bottom: 16px; }
+.t-quote {
+  font-size: 14px; color: var(--med-text);
+  line-height: 1.6;
+  margin-bottom: 22px;
+  flex: 1;
+}
+.t-author {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: #EAF1FA;
+  border-radius: 4px;
+}
+.t-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--blue-link); color: var(--white);
   display: flex; align-items: center; justify-content: center;
-  border-bottom: 0.5px solid var(--border);
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0;
 }
-.yt-play {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--blue-link);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 14px rgba(24,95,165,0.4);
-}
-.yt-arrow {
-  width:0; height:0;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  border-left: 14px solid var(--white);
-  margin-left: 3px;
-}
-.yt-info { padding: 16px 24px 22px; }
-.yt-vtitle {
-  font-size: 13px; font-weight: 600;
-  color: var(--dark-text); line-height: 1.45;
-}
+.t-meta { font-size: 11px; font-weight: 600; color: var(--dark-text); letter-spacing: 0.04em; }
+.t-meta .role { color: var(--med-text); font-weight: 500; }
 
 /* ============================================
-   S9 — LEAD MAGNET
+   LEAD MAGNET
    ============================================ */
-.lead-section {
+.lead {
   background: var(--off-white);
-  padding: 60px;
-  text-align: center;
+  padding: 72px 0;
   border-top: 1px solid var(--gold);
   border-bottom: 1px solid var(--gold);
 }
+.lead-inner { max-width: 720px; margin: 0 auto; padding: 0 32px; text-align: center; }
+.lead-tag {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-dark); margin-bottom: 16px;
+}
 .lead-title {
   font-family: var(--font-serif);
-  font-size: 26px; font-weight: 700;
-  color: var(--dark-text); margin-bottom: 10px;
+  font-size: 34px; font-weight: 700;
+  color: var(--dark-text);
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
 }
 .lead-sub {
   font-size: 14px; color: var(--med-text);
-  margin-bottom: 28px; line-height: 1.6;
+  line-height: 1.65;
+  margin-bottom: 28px;
 }
 .lead-form {
   display: flex; gap: 12px;
-  max-width: 460px; margin: 0 auto;
+  max-width: 540px; margin: 0 auto;
 }
 .lead-input {
-  flex: 1; border: 1px solid #CCC;
-  border-radius: 6px; padding: 13px 18px;
-  font-size: 14px; font-family: var(--font-sans);
-  background: var(--white); color: var(--dark-text);
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  color: var(--dark-text);
   outline: none;
+  transition: border-color 0.2s;
 }
 .lead-input:focus { border-color: var(--gold); }
 .lead-btn {
+  background: var(--gold); color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 13px; font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 6px;
+  border: none; cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.lead-btn:hover { background: var(--gold-warm); }
+
+/* ============================================
+   COURSE CTA (HOMEPAGE)
+   ============================================ */
+.course-cta { background: var(--navy); padding: 72px 0; }
+.course-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.course-photo {
+  aspect-ratio: 4 / 5;
+  background:
+    linear-gradient(180deg, rgba(10,22,40,0) 40%, rgba(10,22,40,0.6) 100%),
+    radial-gradient(ellipse at top, #2c4a6e 0%, #15283f 80%);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+  position: relative;
+}
+.course-photo img { width: 100%; height: 100%; object-fit: cover; }
+.course-tag {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.course-title {
+  font-family: var(--font-serif);
+  font-size: 40px; font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.course-value {
+  font-family: var(--font-serif);
+  font-size: 18px; color: var(--gold);
+  font-style: italic; font-weight: 500;
+  margin-bottom: 22px;
+}
+.course-desc {
+  font-size: 14px; color: var(--blue-soft);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 460px;
+}
+.course-meta {
+  display: flex; gap: 10px;
+  margin-bottom: 24px;
+}
+.course-pill {
+  background: var(--navy-card);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 11px; font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.course-pill .pill-val { color: var(--gold); font-weight: 700; margin-right: 4px; }
+.price-box {
+  background: var(--navy-mid);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.price-amt {
+  font-family: var(--font-serif);
+  font-size: 36px; font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.price-note {
+  font-size: 10px; color: var(--blue-soft);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.btn-course-cta {
+  background: var(--gold); color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 14px; font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 6px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-course-cta:hover { background: var(--gold-warm); transform: translateY(-1px); }
+.course-trust {
+  font-size: 11px; color: var(--blue-soft);
+  display: flex; gap: 18px; align-items: center;
+}
+.course-trust span { display: inline-flex; align-items: center; gap: 6px; }
+.check { color: var(--gold); font-weight: 700; }
+
+/* ============================================
+   NEXT MOVE
+   ============================================ */
+.next { background: var(--bg-warm); padding: 80px 0; text-align: center; }
+.next-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--light-text); margin-bottom: 14px;
+}
+.next-title {
+  font-family: var(--font-serif);
+  font-size: 44px; font-weight: 700;
+  color: var(--dark-text);
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+.next-sub {
+  font-size: 14px; color: var(--med-text);
+  line-height: 1.7;
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+.next-btns {
+  display: flex; gap: 14px;
+  justify-content: center; flex-wrap: wrap;
+}
+.btn-navy {
   background: var(--navy); color: var(--white);
   font-family: var(--font-sans);
   font-size: 14px; font-weight: 700;
-  padding: 13px 24px; border-radius: 6px;
-  border: none; cursor: pointer; white-space: nowrap;
-  transition: background 0.2s;
+  padding: 15px 28px;
+  border-radius: 6px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background 0.2s, transform 0.1s;
 }
-.lead-btn:hover { background: #162440; }
-.lead-note {
-  font-size: 11px; color: var(--light-text);
-  margin-top: 12px;
-}
+.btn-navy:hover { background: #15283f; transform: translateY(-1px); }
 
 /* ============================================
-   S10 — FOOTER
+   FOOTER
    ============================================ */
-.footer { background: var(--navy); padding: 56px 60px 32px; }
+.footer { background: var(--navy); padding: 64px 0 28px; }
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px; margin-bottom: 44px;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 48px;
 }
 .f-brand {
+  display: flex; align-items: center; gap: 10px;
   font-family: var(--font-serif);
-  font-size: 22px; font-weight: 700;
-  color: var(--white); margin-bottom: 12px;
+  font-size: 20px; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
 }
 .f-tagline {
-  font-size: 13px; color: var(--blue); line-height: 1.75;
+  font-size: 13px; color: var(--blue-soft);
+  line-height: 1.7;
+  max-width: 320px;
 }
 .f-col-title {
-  font-size: 10px; font-weight: 700;
-  color: var(--blue-dark); text-transform: uppercase;
-  letter-spacing: 0.12em; margin-bottom: 16px;
+  font-size: 11px; font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 18px;
 }
 .f-link {
-  font-size: 13px; color: var(--grey-text);
+  font-size: 13px; color: var(--blue-soft);
   display: block; margin-bottom: 10px;
-  text-decoration: none; transition: color 0.2s;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 .f-link:hover { color: var(--white); }
-.footer-bottom {
-  border-top: 0.5px solid var(--navy-light);
-  padding-top: 20px;
-  display: flex; justify-content: space-between;
-  align-items: center;
+.footer-bot {
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+  padding-top: 22px;
+  font-size: 11px; color: var(--grey-text);
+  text-align: center;
+  letter-spacing: 0.04em;
 }
-.f-copy { font-size: 11px; color: var(--blue-dark); }
 
 /* ============================================
-   RESPONSIVE — MOBILE
+   RESPONSIVE
    ============================================ */
-@media (max-width: 768px) {
-  .nav { padding: 14px 20px; }
-  .nav-links { display: none; }
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; padding: 48px 32px; min-height: 0; }
+  .hero-photo { max-width: 440px; max-height: 480px; margin: 0 auto; width: 100%; }
+  .hero-name { font-size: 48px; }
+  .hero-lead { font-size: 19px; }
 
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-left { padding: 36px 20px 32px; }
-  .hero-name { font-size: 36px; }
-  .hero-headline { font-size: 20px; }
-  .hero-photo { height: 280px; }
-  .hero-btns { flex-direction: column; }
-  .hero-stats { gap: 20px; }
+  .stats-inner { grid-template-columns: repeat(3, 1fr); gap: 28px 16px; }
 
-  .cred-bar { padding: 20px; }
-  .routing-header { padding: 24px 20px 16px; }
-  .routing-grid { grid-template-columns: 1fr; }
-  .r-card { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .method-grid { grid-template-columns: 1fr; gap: 40px; }
+  .method-title { font-size: 36px; }
 
-  .course-inner { grid-template-columns: 1fr; padding: 32px 20px; }
-  .course-modules { grid-template-columns: repeat(2,1fr); }
+  .testi-head { grid-template-columns: 1fr; gap: 20px; }
+  .testi-h { text-align: left; font-size: 30px; }
 
-  .testi-grid { grid-template-columns: 1fr; }
-  .t-card { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .course-grid { grid-template-columns: 1fr; gap: 40px; }
+  .course-photo { max-width: 360px; margin: 0 auto; }
+  .course-title { font-size: 34px; }
 
-  .four-e { grid-template-columns: repeat(2,1fr); }
-  .svc-grid { grid-template-columns: 1fr; }
-  .svc-card { border-right: none; border-bottom: 0.5px solid var(--navy-light); }
-
-  .yt-grid { grid-template-columns: 1fr; }
-  .yt-card { border-right: none; border-bottom: 0.5px solid var(--border); }
-
-  .lead-section { padding: 40px 20px; }
-  .lead-form { flex-direction: column; }
-
-  .footer { padding: 36px 20px 24px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
 }
 
+@media (max-width: 720px) {
+  .container { padding: 0 20px; }
+
+  .nav-inner { padding: 14px 20px; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--navy); flex-direction: column; gap: 0;
+    padding: 12px 0; border-top: 0.5px solid rgba(255,255,255,0.08); }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 14px 20px; }
+  .nav-toggle { display: inline-flex; }
+
+  .hero-grid { padding: 36px 20px 40px; gap: 32px; }
+  .hero-name { font-size: 38px; }
+  .hero-lead { font-size: 17px; }
+  .hero-eyebrow { font-size: 10px; }
+  .hero-photo { max-width: 100%; aspect-ratio: 4/4.5; }
+  .hero-btns .btn { width: 100%; }
+
+  .stats-inner { grid-template-columns: repeat(2, 1fr); padding: 24px 20px; }
+  .stat-val { font-size: 32px; }
+
+  .cred-logos { gap: 24px; }
+  .cred-logo, .cred-logo.sans { font-size: 13px; }
+
+  .section { padding: 56px 0; }
+  .section-title { font-size: 30px; }
+
+  .headed-grid { grid-template-columns: 1fr; gap: 18px; }
+  .path-title { min-height: 0; }
+
+  .method { padding: 56px 0; }
+  .method-title { font-size: 30px; }
+  .es-grid { grid-template-columns: 1fr; }
+
+  .testi { padding: 56px 0; }
+  .testi-num { font-size: 72px; }
+  .testi-h { font-size: 26px; }
+  .testi-grid { grid-template-columns: 1fr; }
+
+  .lead { padding: 56px 0; }
+  .lead-title { font-size: 26px; }
+  .lead-form { flex-direction: column; }
+  .lead-btn { width: 100%; }
+
+  .course-cta { padding: 56px 0; }
+  .course-title { font-size: 28px; }
+  .course-photo { max-width: 100%; }
+  .price-box { flex-direction: column; align-items: stretch; text-align: center; }
+  .btn-course-cta { justify-content: center; }
+  .course-trust { flex-direction: column; gap: 10px; align-items: flex-start; }
+
+  .next { padding: 56px 0; }
+  .next-title { font-size: 30px; }
+  .next-btns .btn-navy, .next-btns .btn { width: 100%; }
+
+  .footer { padding: 48px 0 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 32px; }
+}
 </style>
 </head>
 <body>
 
-<!-- ============================================
-     SECTION 1 — NAVIGATION
-     ============================================ -->
-<div class="section-tag">Section 1 — Navigation</div>
+<!-- NAV -->
 <nav class="nav">
-  <a class="nav-logo" href="#">Mark Richardson</a>
-  <ul class="nav-links">
-    <li><a href="#">About</a></li>
-    <li><a href="#">Course</a></li>
-    <li><a href="#">Advisory</a></li>
-    <li><a href="#">Insights</a></li>
-    <li><a href="#">Speaking</a></li>
-  </ul>
-  <button class="nav-cta">Enrol now</button>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/">
+      <span class="logo-mark">MR</span>
+      Mark Richardson
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="course.html">Course</a></li>
+      <li><a href="#advisory">Advisory</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+    </ul>
+    <a class="nav-cta" href="course.html">Enrol now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
 </nav>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Sticky:</span><span class="bv">Fixed on scroll. Background transparent over hero — transitions to solid navy #0A1628 on scroll.</span></div>
-  <div class="brief-row"><span class="bk">Logo:</span><span class="bv">Playfair Display serif. White. Font-size 22px. No icon or monogram. Links to homepage.</span></div>
-  <div class="brief-row"><span class="bk">Nav links:</span><span class="bv">Inter 13px. Blue #85B7EB. Hover: white. Active page: white + underline.</span></div>
-  <div class="brief-row"><span class="bk">Primary CTA:</span><span class="bv">"Enrol now" — gold #C9A84C fill. Navy text. Links to /course ThriveCart checkout.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Hamburger icon replaces nav links. Gold Enrol button stays visible at all times.</span></div>
-</div>
 
-<!-- ============================================
-     SECTION 2 — HERO
-     ============================================ -->
-<div class="section-tag">Section 2 — Hero</div>
-<section class="hero">
+<!-- HERO -->
+<section class="hero" id="about">
   <div class="hero-grid">
     <div class="hero-left">
-      <div>
-        <div class="hero-eyebrow">Capital Raising Advisor and Coach</div>
-        <div class="hero-name">Mark Richardson</div>
-        <div class="hero-divider"></div>
-        <div class="hero-headline">
-          When you're ready to raise capital or exit —
-          I make sure you're informed, prepared,
-          and <span class="gold">in control.</span>
-        </div>
-        <div class="hero-subtext">
-          After 12 years as a Partner at Bain &amp; Company and 25 years founding and leading Wolseley Private Equity, I've raised over $400M, invested $1 billion, and completed 13 successful exits. Those decades of experience across numerous deals are what I bring to founders and owners who are exploring capital raising, an exit, or next stage of growth.
-        </div>
-        <div class="hero-btns">
-          <button class="btn-gold">Contact Mark for a Private Chat</button>
-          <button class="btn-outline">New to Private Equity?</button>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div><div class="stat-val">$400M+</div><div class="stat-lbl">Capital raised</div></div>
-        <div><div class="stat-val">$1B</div><div class="stat-lbl">Invested</div></div>
-        <div><div class="stat-val">13</div><div class="stat-lbl">Successful exits</div></div>
-        <div><div class="stat-val">25+</div><div class="stat-lbl">Years experience</div></div>
+      <div class="hero-eyebrow">Private Equity Coach · Advisor · Educator</div>
+      <h1 class="hero-name">Mark Richardson</h1>
+      <p class="hero-lead">
+        If you are serious about learning how to raise capital or engage with private equity,
+        I will help you get informed, prepared, and <span class="gold">take control.</span>
+      </p>
+      <p class="hero-body">
+        After 12 years as a Partner at Bain &amp; Company and 25 years founding and leading
+        Wolseley Private Equity, I've raised over $400M in equity, invested $1 billion, and
+        completed 11 successful acquisitions.
+      </p>
+      <p class="hero-body">
+        Those decades of experience across numerous deals are what I bring to founders and
+        owners who are exploring capital raising, an exit, or next stage of growth.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="course.html">Explore the course</a>
+        <a class="btn btn-outline-light" href="#advisory">Work with me</a>
       </div>
     </div>
     <div class="hero-photo">
-      <!--
-        DEVELOPER NOTE:
-        Replace the placeholder below with Mark's professional photo.
-        Use a full-length or three-quarter body shot.
-        Minimum resolution: 800×1000px.
-        File: mark-richardson-photo.jpg
+      <!-- Replace with: <img src="images/mark-richardson.jpg" alt="Mark Richardson" /> -->
+      <div class="hero-photo-fallback">Mark Richardson<br>Photo</div>
+    </div>
+  </div>
+</section>
 
-        Example:
-        <img src="images/mark-richardson-photo.jpg" alt="Mark Richardson — Capital Raising Advisor and Coach" />
-      -->
-      <div class="photo-placeholder">
-        <div class="photo-placeholder-icon">👤</div>
-        <div class="photo-placeholder-text">
-          Replace with Mark's<br>professional photo<br><br>
-          Full-length or three-quarter shot<br>
-          Min 800×1000px<br>
-          Filename: mark-richardson-photo.jpg
+<!-- STATS BAR -->
+<section class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-val">$400M</div><div class="stat-lbl">Equity raised</div></div>
+    <div><div class="stat-val">$1B</div><div class="stat-lbl">Capital invested</div></div>
+    <div><div class="stat-val">11</div><div class="stat-lbl">Successful exits</div></div>
+    <div><div class="stat-val">36 yrs</div><div class="stat-lbl">Across PE &amp; Advisory</div></div>
+    <div><div class="stat-val">100+</div><div class="stat-lbl">Bolt-on Acquisitions</div></div>
+  </div>
+</section>
+
+<!-- CREDIBILITY -->
+<section class="cred">
+  <div class="cred-label">Worked with and presented to</div>
+  <div class="cred-logos">
+    <span class="cred-logo">BAIN <span class="amp">&amp;</span> COMPANY</span>
+    <span class="cred-logo">GLG</span>
+    <span class="cred-logo sans">WOMEN ON BOARDS</span>
+    <span class="cred-logo sans">AUSTRALIAN INVESTMENT COUNCIL</span>
+    <span class="cred-logo">FMA</span>
+    <span class="cred-logo">IIV</span>
+  </div>
+</section>
+
+<!-- WHERE ARE YOU HEADED -->
+<section class="section headed" id="advisory">
+  <div class="container">
+    <div class="section-eyebrow">Three ways to work with Mark</div>
+    <h2 class="section-title">Where are you headed?</h2>
+    <div class="headed-grid">
+      <article class="path-card">
+        <div class="path-tag">Advisory · By application</div>
+        <h3 class="path-title">Raise capital</h3>
+        <div class="path-img">Capital raising session</div>
+        <div class="path-body">
+          <p class="path-desc">Capital raising advisory for mid-market businesses navigating their next round, refinance, or exit. Hands-on across model, narrative, and the room.</p>
+          <a class="path-link" href="#">Apply to Work with Mark →</a>
+        </div>
+      </article>
+      <article class="path-card">
+        <div class="path-tag">Public &amp; private workshops</div>
+        <h3 class="path-title">Owner &amp; executive enablement workshops</h3>
+        <div class="path-img path-img--workshop">Workshop in session</div>
+        <div class="path-body">
+          <p class="path-desc">Workshops that bring owners and leadership teams up the curve on PE mechanics, structure, and the decisions that move the deal.</p>
+          <a class="path-link" href="#">Workshop Details →</a>
+        </div>
+      </article>
+      <article class="path-card">
+        <div class="path-tag">Online course</div>
+        <h3 class="path-title">Online private equity course</h3>
+        <div class="path-img path-img--course">The Essentials of Private Equity</div>
+        <div class="path-body">
+          <p class="path-desc">22 self-paced videos. Built for owners, executives, investors, and aspiring PE professionals — leave with a working understanding of the industry.</p>
+          <a class="path-link" href="course.html">Explore The Course →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 E'S METHODOLOGY -->
+<section class="method">
+  <div class="container">
+    <div class="method-grid">
+      <div>
+        <div class="method-eyebrow">The 4 E's Methodology</div>
+        <h2 class="method-title">How I work with leadership teams.</h2>
+        <p class="method-text">A signature framework for taking founders, executives, and boards from "considering" to "in control" — across capital decisions, exits, and next-stage growth.</p>
+        <p class="method-text">Engagements are small and deliberate. The work is finished when the team owns the decision.</p>
+      </div>
+      <div class="es-grid">
+        <div class="e-card">
+          <div class="e-num">01</div>
+          <div class="e-name">Educate</div>
+          <div class="e-desc">Bring decision-makers up the curve on the mechanics that matter.</div>
+        </div>
+        <div class="e-card">
+          <div class="e-num">02</div>
+          <div class="e-name">Enable</div>
+          <div class="e-desc">Give them the structures, models, and language to act.</div>
+        </div>
+        <div class="e-card">
+          <div class="e-num">03</div>
+          <div class="e-name">Empower</div>
+          <div class="e-desc">Trust their judgment in the room when stakes are real.</div>
+        </div>
+        <div class="e-card">
+          <div class="e-num">04</div>
+          <div class="e-name">Encourage</div>
+          <div class="e-desc">Hold pace and conviction through the close.</div>
         </div>
       </div>
-      <div class="photo-fade-left"></div>
-      <div class="photo-fade-top"></div>
-      <div class="photo-gold-bar"></div>
     </div>
   </div>
 </section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Left button:</span><span class="bv">Gold #C9A84C fill. Black #000000 text. Font-weight 700. Border-radius 8px. Links to /apply qualification form.</span></div>
-  <div class="brief-row"><span class="bk">Right button:</span><span class="bv">Transparent background. Blue #85B7EB border 2px. Blue text. Border-radius 8px. Links to /course page.</span></div>
-  <div class="brief-row"><span class="bk">Photo column:</span><span class="bv">420px wide on desktop. Full height of hero. Replace placeholder div with img tag once photo supplied.</span></div>
-  <div class="brief-row"><span class="bk">Photo fades:</span><span class="bv">Left gradient: navy → transparent, 100px wide. Top gradient: navy → transparent, 70px tall. Both pointer-events: none.</span></div>
-  <div class="brief-row"><span class="bk">Gold bar:</span><span class="bv">6px right edge. Gradient: #C9A84C top → #8B6914 bottom. Z-index 2.</span></div>
-  <div class="brief-row"><span class="bk">Stats bar:</span><span class="bv">Gold numbers 28px bold. Grey-blue #6B8FAF labels 10px uppercase. Border-top rgba(201,168,76,0.25).</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Photo stacks below content. Photo height 280px. Buttons stack vertically full-width.</span></div>
-</div>
 
-<!-- ============================================
-     SECTION 3 — CREDIBILITY BAR
-     ============================================ -->
-<div class="section-tag">Section 3 — Credibility bar</div>
-<section class="cred-bar">
-  <div class="cred-label">Trusted by and presented to</div>
-  <div class="cred-logos">
-    <span class="cred-pill">Bain &amp; Company</span>
-    <span class="cred-pill">Wolseley Private Equity</span>
-    <span class="cred-pill">Women on Boards</span>
-    <span class="cred-pill">HUBB</span>
-    <span class="cred-pill">FMA New Zealand</span>
-    <span class="cred-pill">Australian Investment Council</span>
-    <span class="cred-pill">Hunter Valley Business</span>
-  </div>
-</section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Logos:</span><span class="bv">Obtain written permission from each organisation before replacing text pills with actual logo image files.</span></div>
-  <div class="brief-row"><span class="bk">Logo style:</span><span class="bv">Greyscale logos on warm off-white background. Max height 32px per logo. Horizontally centred.</span></div>
-  <div class="brief-row"><span class="bk">Fallback:</span><span class="bv">Styled text pills (as shown) are clean and professional — acceptable for launch if logo permissions are delayed.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Pills wrap to 2–3 rows. Centre-aligned.</span></div>
-</div>
-
-<!-- ============================================
-     SECTION 4 — AUDIENCE ROUTING
-     ============================================ -->
-<div class="section-tag">Section 4 — Audience routing</div>
-<section class="routing">
-  <div class="routing-header">
-    <div class="routing-title">How can I help you?</div>
-    <div class="routing-sub">Choose the path that best describes where you are right now.</div>
-  </div>
-  <div class="routing-grid">
-    <div class="r-card">
-      <div class="r-icon" style="background:#E6F1FB;">📘</div>
-      <div class="r-title">Learn Private Equity</div>
-      <div class="r-desc">Executives, advisors, and investors who want to understand PE from the inside — built on 25 years of practitioner experience.</div>
-      <a class="r-link" href="/course">Explore the course →</a>
-    </div>
-    <div class="r-card">
-      <div class="r-icon" style="background:#EAF3DE;">💼</div>
-      <div class="r-title">Raise capital or exit</div>
-      <div class="r-desc">Founders and owners exploring capital raising, PE investment, or a business exit. Work directly with Mark.</div>
-      <a class="r-link" href="/apply">Work with Mark →</a>
-    </div>
-    <div class="r-card">
-      <div class="r-icon" style="background:#FAEEDA;">🎤</div>
-      <div class="r-title">Train your team or book Mark</div>
-      <div class="r-desc">Organisations seeking in-person PE training programs, panel moderation, or keynote speaking engagements.</div>
-      <a class="r-link" href="/speaking">Enquire now →</a>
-    </div>
-  </div>
-</section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Card 1 link:</span><span class="bv">→ /course (course sales page)</span></div>
-  <div class="brief-row"><span class="bk">Card 2 link:</span><span class="bv">→ /apply (qualification form)</span></div>
-  <div class="brief-row"><span class="bk">Card 3 link:</span><span class="bv">→ /speaking (speaker profile page)</span></div>
-  <div class="brief-row"><span class="bk">Purpose:</span><span class="bv">Routes each visitor into the correct funnel within 3 seconds of landing. Reduces bounce from wrong-fit visitors.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Single column. Cards stack vertically. Border-bottom replaces border-right.</span></div>
-</div>
-
-<!-- ============================================
-     SECTION 5 — COURSE FUNNEL
-     ============================================ -->
-<div class="section-tag">Section 5 — Course funnel</div>
-<section class="course">
-  <div class="course-inner">
-    <div>
-      <div class="course-badge">Online course — Self-paced</div>
-      <div class="course-title">The Essentials of Private Equity</div>
-      <div class="course-meta">22 videos &nbsp;·&nbsp; 5 modules &nbsp;·&nbsp; Lifetime access &nbsp;·&nbsp; All devices</div>
-      <div class="course-desc">
-        Everything you need to understand private equity — built by someone who has lived every stage of the cycle. For executives, advisors, founders, and investors who want the insider's perspective.
-      </div>
-      <div class="course-modules">
-        <div class="mod"><div class="mod-num">Module 1</div><div class="mod-title">What is Private Equity?</div></div>
-        <div class="mod"><div class="mod-num">Module 2</div><div class="mod-title">Raising a Fund</div></div>
-        <div class="mod"><div class="mod-num">Module 3</div><div class="mod-title">Buying Companies</div></div>
-        <div class="mod"><div class="mod-num">Module 4</div><div class="mod-title">Creating Value</div></div>
-        <div class="mod"><div class="mod-num">Module 5</div><div class="mod-title">Exiting &amp; Returns</div></div>
-      </div>
-    </div>
-    <div>
-      <div class="video-thumb">
-        <!--
-          DEVELOPER NOTE:
-          Replace this div with an embedded video player.
-          Recommended: YouTube embed (autoplay off) or Vimeo.
-          Video: 2–3 min teaser/intro from Mark.
-        -->
-        <div class="play-btn"><div class="play-arrow"></div></div>
-      </div>
-      <div class="course-price">A$259 <span>one-time</span></div>
-      <div class="course-price-note">Lifetime access &nbsp;·&nbsp; All devices</div>
-      <!--
-        DEVELOPER NOTE:
-        Replace href with ThriveCart checkout URL.
-        ThriveCart handles payment processing.
-        Payhip grants content access automatically via webhook.
-      -->
-      <button class="btn-enrol" onclick="window.location.href='/checkout'">Enrol now — A$259</button>
-      <div class="course-trust">✓ Satisfaction guarantee &nbsp;·&nbsp; ✓ Instant access</div>
-    </div>
-  </div>
-</section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Funnel:</span><span class="bv">Enrol CTA → ThriveCart checkout → Payhip content delivery → Thank-you page with upsell to /apply.</span></div>
-  <div class="brief-row"><span class="bk">Video:</span><span class="bv">Replace play button placeholder with YouTube or Vimeo embed. Autoplay off. 2–3 min teaser from Mark.</span></div>
-  <div class="brief-row"><span class="bk">Price point:</span><span class="bv">Confirm A$259 vs A$99 before ThriveCart is configured. This was discussed in meeting — decision pending.</span></div>
-  <div class="brief-row"><span class="bk">Trust signals:</span><span class="bv">"Satisfaction guarantee" + "Instant access" sit directly below CTA to reduce purchase hesitation.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Single column. Video thumb full width. Module pills wrap to 2 columns.</span></div>
-</div>
-
-<!-- ============================================
-     SECTION 6 — TESTIMONIALS
-     ============================================ -->
-<div class="section-tag">Section 6 — Social proof / testimonials</div>
+<!-- TESTIMONIALS -->
 <section class="testi">
-  <div class="testi-header">
-    <div class="testi-num">50+</div>
-    <div class="testi-label">executives and professionals have trained with Mark</div>
-  </div>
-  <div class="testi-grid">
-    <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote">"Mark transformed the understanding of over 50 executives and empowered them to approach PE firms with renewed confidence."</div>
-      <!--
-        DEVELOPER NOTE:
-        Replace initials avatar with actual headshot photo.
-        Request photo from Dan Liszka directly.
-        Confirm written permission before publishing.
-      -->
-      <div class="t-avatar">DL</div>
-      <div class="t-name">Dan Liszka</div>
-      <div class="t-role">Executive Director, WOBSX &amp; HUBB</div>
-    </div>
-    <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote">"Mark's knowledge is deep and fascinating. I value the insights and expertise he brings to educating professionals."</div>
-      <div class="t-avatar">SW</div>
-      <div class="t-name">Susan Watts</div>
-      <div class="t-role">Partnerships Director, Rochford Group</div>
-    </div>
-    <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote">"Mark's PE Primer simplified the world of PE for me — essential before the Australian Investment Council Conference."</div>
-      <div class="t-avatar">TG</div>
-      <div class="t-name">Tracey Groves</div>
-      <div class="t-role">Non-Executive Director, WOBSX</div>
-    </div>
-  </div>
-</section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Headshots:</span><span class="bv">Request professional headshots from Dan Liszka, Susan Watts, and Tracey Groves. Replace initials avatars with circular photo crops.</span></div>
-  <div class="brief-row"><span class="bk">Permission:</span><span class="bv">Confirm written permission from all three before publishing testimonials on the live site.</span></div>
-  <div class="brief-row"><span class="bk">Star rating:</span><span class="bv">5-star display. If a review platform is added later, replace static stars with dynamic aggregate rating.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Single column. Cards stack vertically. Border-bottom replaces border-right.</span></div>
-</div>
-
-<!-- ============================================
-     SECTION 7 — ADVISORY + 4 E'S FRAMEWORK
-     ============================================ -->
-<div class="section-tag">Section 7 — Advisory services + 4 E's framework</div>
-<section class="advisory">
-  <div class="advisory-header">
-    <div class="adv-eyebrow">Work directly with Mark</div>
-    <div class="adv-title">The inside man on your side</div>
-    <div class="adv-sub">
-      Mark works as an unconflicted advisor — not selling implementation, not motivated by commissions. Just decades of hard-won experience, fully in your corner. His approach follows four stages.
-    </div>
-  </div>
-  <div class="four-e">
-    <div class="e-card">
-      <div class="e-num">01</div>
-      <div class="e-title">Educate</div>
-      <div class="e-desc">Build the knowledge foundation so you understand exactly what you're getting into.</div>
-    </div>
-    <div class="e-card">
-      <div class="e-num">02</div>
-      <div class="e-title">Enable</div>
-      <div class="e-desc">Give you the tools, frameworks, and language to act with clarity and purpose.</div>
-    </div>
-    <div class="e-card">
-      <div class="e-num">03</div>
-      <div class="e-title">Empower</div>
-      <div class="e-desc">Support you through the process — mock pitches, material reviews, deal preparation.</div>
-    </div>
-    <div class="e-card">
-      <div class="e-num">04</div>
-      <div class="e-title">Encourage</div>
-      <div class="e-desc">Be the trusted voice in your corner when doubt or obstacles appear.</div>
-    </div>
-  </div>
-  <div class="svc-grid">
-    <div class="svc-card">
-      <div class="svc-type">1:1 Advisory</div>
-      <div class="svc-title">Capital Raising &amp; Exit Advisory</div>
-      <div class="svc-desc">
-        For founders and owners preparing to raise capital, attract PE investment, or exit their business. Mark prepares you for every conversation, negotiation, and decision.
+  <div class="container">
+    <div class="testi-head">
+      <div>
+        <div class="testi-num">250+</div>
+        <div class="testi-lbl">founders, executives, and boards<br>advised over 25 years</div>
       </div>
-      <a class="btn-apply" href="/apply">Apply to work with Mark →</a>
+      <h2 class="testi-h">The words of <span class="gold">those</span><br>who've sat across the table.</h2>
     </div>
-    <div class="svc-card">
-      <div class="svc-type">CEO Enablement</div>
-      <div class="svc-title">CEO &amp; Owner Coaching</div>
-      <div class="svc-desc">
-        For business owners who need the knowledge and confidence to drive next stage growth — without the cost of a full strategy firm. Structured coaching, real outcomes.
+    <div class="testi-grid">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mark cut through six months of internal debate in two conversations. The clarity he brings to a capital decision is rare."</p>
+        <div class="t-author">
+          <div class="t-avatar">GL</div>
+          <div class="t-meta">GEN LUCAS · CEO, <span class="role">[COMPANY]</span></div>
+        </div>
       </div>
-      <a class="btn-apply" href="/apply">Enquire about coaching →</a>
-    </div>
-  </div>
-</section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">No pricing:</span><span class="bv">Do NOT display pricing for any advisory or coaching service. Application gate qualifies all enquiries.</span></div>
-  <div class="brief-row"><span class="bk">Both CTAs:</span><span class="bv">Link to /apply qualification form. Not a generic contact page. Form asks about situation, timeline, and goals.</span></div>
-  <div class="brief-row"><span class="bk">4 E's:</span><span class="bv">Educate → Enable → Empower → Encourage. Brand methodology. Gold numbered sequence. Navy-mid background.</span></div>
-  <div class="brief-row"><span class="bk">The inside man:</span><span class="bv">Key differentiator — unconflicted, not selling implementation. This positioning must be maintained in all copy.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">4 E's wrap to 2×2 grid. Service cards stack to single column.</span></div>
-</div>
-
-<!-- ============================================
-     SECTION 8 — CONTENT HUB / YOUTUBE
-     ============================================ -->
-<div class="section-tag">Section 8 — Content hub / YouTube strip</div>
-<section class="yt-section">
-  <div class="yt-header">
-    <div class="yt-title">Latest from Mark</div>
-    <a class="yt-link" href="/insights">View all insights →</a>
-  </div>
-  <div class="yt-grid">
-    <div class="yt-card">
-      <div class="yt-thumb">
-        <!--
-          DEVELOPER NOTE:
-          Replace with YouTube thumbnail image.
-          Use YouTube API: https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg
-          Or manually set thumbnail from Mark's YouTube channel.
-        -->
-        <div class="yt-play"><div class="yt-arrow"></div></div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mark cut through six months of internal debate in two conversations. The clarity he brings to a capital decision is rare."</p>
+        <div class="t-author">
+          <div class="t-avatar">GL</div>
+          <div class="t-meta">GEN LUCAS · CEO, <span class="role">[COMPANY]</span></div>
+        </div>
       </div>
-      <div class="yt-info">
-        <div class="yt-vtitle">What is Private Equity? A complete introduction</div>
-      </div>
-    </div>
-    <div class="yt-card">
-      <div class="yt-thumb">
-        <div class="yt-play"><div class="yt-arrow"></div></div>
-      </div>
-      <div class="yt-info">
-        <div class="yt-vtitle">How PE firms raise capital from institutional investors</div>
-      </div>
-    </div>
-    <div class="yt-card">
-      <div class="yt-thumb">
-        <div class="yt-play"><div class="yt-arrow"></div></div>
-      </div>
-      <div class="yt-info">
-        <div class="yt-vtitle">What makes a business attractive to Private Equity?</div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mark cut through six months of internal debate in two conversations. The clarity he brings to a capital decision is rare."</p>
+        <div class="t-author">
+          <div class="t-avatar">GL</div>
+          <div class="t-meta">GEN LUCAS · CEO, <span class="role">[COMPANY]</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Source:</span><span class="bv">Pull 3 most recent/popular videos from Mark's YouTube channel via YouTube Data API v3 or manually embed. Refresh quarterly.</span></div>
-  <div class="brief-row"><span class="bk">Thumbnails:</span><span class="bv">Use YouTube thumbnail URL format: https://img.youtube.com/vi/[VIDEO_ID]/maxresdefault.jpg</span></div>
-  <div class="brief-row"><span class="bk">View all link:</span><span class="bv">→ /insights content hub page.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Single column. Cards stack vertically.</span></div>
-</div>
 
-<!-- ============================================
-     SECTION 9 — LEAD MAGNET
-     ============================================ -->
-<div class="section-tag">Section 9 — Lead magnet / email capture</div>
-<section class="lead-section">
-  <div class="lead-title">Free guide: The 7 questions PE will ask about your business</div>
-  <div class="lead-sub">Download free — used by executives at Women on Boards, HUBB, and the Australian Investment Council.</div>
-  <div class="lead-form">
-    <input class="lead-input" type="email" placeholder="Your email address" />
-    <!--
-      DEVELOPER NOTE:
-      Connect this form to ConvertKit or ActiveCampaign.
-      On submit: deliver PDF guide automatically + tag subscriber as "lead-magnet".
-      Trigger 5-part nurture email sequence.
-      Mark to create 4–6 page PDF guide before launch.
-    -->
-    <button class="lead-btn">Download free</button>
+<!-- LEAD MAGNET -->
+<section class="lead">
+  <div class="lead-inner">
+    <div class="lead-tag">Free guide · 8 pages</div>
+    <h2 class="lead-title">The 7 questions PE firms will<br>ask about your business</h2>
+    <p class="lead-sub">A primer drawn from 25 years of PE diligence. Where you'll struggle in a real meeting — and how to fix it before you sit down.</p>
+    <form class="lead-form" onsubmit="event.preventDefault();">
+      <input class="lead-input" type="email" placeholder="name@company.com" required />
+      <button class="lead-btn" type="submit">Send me the guide</button>
+    </form>
   </div>
-  <div class="lead-note">No spam. Unsubscribe anytime.</div>
 </section>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Background:</span><span class="bv">Warm cream #F7F3EC with gold border top and bottom. Visually distinct — signals "stop and read this."</span></div>
-  <div class="brief-row"><span class="bk">Email platform:</span><span class="bv">Connect to ConvertKit or ActiveCampaign. Tag: "lead-magnet". Trigger 5-part nurture sequence on signup.</span></div>
-  <div class="brief-row"><span class="bk">PDF guide:</span><span class="bv">Mark to create before launch. Content: 7 questions PE investors ask + how to prepare strong answers. 4–6 pages.</span></div>
-  <div class="brief-row"><span class="bk">Privacy:</span><span class="bv">"No spam. Unsubscribe anytime." required for GDPR and Australian Privacy Act compliance.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Form stacks vertically. Button full-width below email input.</span></div>
-</div>
 
-<!-- ============================================
-     SECTION 10 — FOOTER
-     ============================================ -->
-<div class="section-tag">Section 10 — Footer</div>
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <div class="f-brand">Mark Richardson</div>
-      <div class="f-tagline">
-        Capital Raising Advisor and Coach.<br>
-        Helping founders and owners achieve outcomes they once thought out of reach — built on 25 years of private equity experience.
+<!-- COURSE CTA -->
+<section class="course-cta">
+  <div class="container">
+    <div class="course-grid">
+      <div class="course-photo">
+        <!-- Replace with: <img src="images/mark-portrait.jpg" alt="Mark Richardson" /> -->
+        <div class="hero-photo-fallback" style="margin:0;width:80%;">Mark portrait</div>
+      </div>
+      <div>
+        <div class="course-tag">The Course</div>
+        <h2 class="course-title">The Essentials of<br>Private Equity</h2>
+        <div class="course-value">valued at $500</div>
+        <p class="course-desc">22 self-paced videos. Whether you're an owner, executive, investor, or heading into PE — leave with a working understanding of the industry.</p>
+        <div class="course-meta">
+          <span class="course-pill"><span class="pill-val">22</span> Videos</span>
+          <span class="course-pill"><span class="pill-val">3.5h</span> Total runtime</span>
+        </div>
+        <div class="price-box">
+          <div>
+            <div class="price-amt">US $99</div>
+            <div class="price-note">One-time · Lifetime access</div>
+          </div>
+          <a class="btn-course-cta" href="course.html">View the course →</a>
+        </div>
+        <div class="course-trust">
+          <span><span class="check">✓</span> Satisfaction guarantee</span>
+          <span><span class="check">✓</span> Instant access</span>
+        </div>
       </div>
     </div>
-    <div>
-      <div class="f-col-title">Navigate</div>
-      <a class="f-link" href="/about">About</a>
-      <a class="f-link" href="/course">Course</a>
-      <a class="f-link" href="/advisory">Advisory</a>
-      <a class="f-link" href="/speaking">Speaking</a>
-      <a class="f-link" href="/insights">Insights</a>
-      <a class="f-link" href="/apply">Apply</a>
-    </div>
-    <div>
-      <div class="f-col-title">Connect</div>
-      <a class="f-link" href="https://www.youtube.com/@TheEssentialsofPrivateEquity" target="_blank">YouTube</a>
-      <a class="f-link" href="https://www.linkedin.com/in/mark-richardson-4929441b/" target="_blank">LinkedIn</a>
-      <a class="f-link" href="#">Podcast</a>
-      <!-- DEVELOPER NOTE: Replace Podcast href with actual podcast URL once live -->
-    </div>
-    <div>
-      <div class="f-col-title">Legal</div>
-      <a class="f-link" href="/privacy">Privacy policy</a>
-      <a class="f-link" href="/terms">Terms of use</a>
-      <a class="f-link" href="/disclaimer">Disclaimer</a>
-      <!-- DEVELOPER NOTE: These pages must be created before launch. Legal review recommended. -->
+  </div>
+</section>
+
+<!-- NEXT MOVE -->
+<section class="next" id="speaking">
+  <div class="container">
+    <div class="next-eyebrow">Start when you are</div>
+    <h2 class="next-title">Let's talk about your<br>next move.</h2>
+    <p class="next-sub">Whether you're raising capital, planning an exit, or bringing a leadership team up the curve — start with a conversation, or start with the course.</p>
+    <div class="next-btns">
+      <a class="btn btn-navy" href="#advisory">Work with me</a>
+      <a class="btn btn-outline-dark" href="course.html">Explore the online course →</a>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span class="f-copy">© 2025 Mark Richardson. All rights reserved.</span>
-    <span class="f-copy">ABN: [INSERT ABN] — confirm with Mark before launch</span>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="insights">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand">
+          <span class="logo-mark">MR</span>
+          Mark Richardson
+        </div>
+        <p class="f-tagline">Advisor to mid-market founders, executives, and business owners.</p>
+      </div>
+      <div>
+        <div class="f-col-title">Work with me</div>
+        <a class="f-link" href="#advisory">Capital raising</a>
+        <a class="f-link" href="#advisory">Exit advisory</a>
+        <a class="f-link" href="#advisory">CEO coaching</a>
+        <a class="f-link" href="#advisory">Workshops</a>
+      </div>
+      <div>
+        <div class="f-col-title">Learn</div>
+        <a class="f-link" href="course.html">Online course</a>
+        <a class="f-link" href="#">Free guide</a>
+        <a class="f-link" href="#insights">Insights</a>
+        <a class="f-link" href="#speaking">Speaking</a>
+      </div>
+      <div>
+        <div class="f-col-title">Connect</div>
+        <a class="f-link" href="https://www.youtube.com/@TheEssentialsofPrivateEquity" target="_blank" rel="noopener">YouTube</a>
+        <a class="f-link" href="https://www.linkedin.com/in/mark-richardson-4929441b/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bot">© 2026 Mark Richardson. All rights reserved.</div>
   </div>
 </footer>
-<div class="brief">
-  <div class="brief-row"><span class="bk">Background:</span><span class="bv">Navy #0A1628. Matches hero — bookends the page visually.</span></div>
-  <div class="brief-row"><span class="bk">ABN:</span><span class="bv">Confirm Mark's ABN and display in footer for Australian compliance.</span></div>
-  <div class="brief-row"><span class="bk">Legal pages:</span><span class="bv">Privacy policy, Terms of use, and Disclaimer must exist before launch. Especially critical as ThriveCart handles payments.</span></div>
-  <div class="brief-row"><span class="bk">Podcast link:</span><span class="bv">Placeholder until podcast goes live. Update href once URL is confirmed.</span></div>
-  <div class="brief-row"><span class="bk">Social links:</span><span class="bv">YouTube and LinkedIn open in new tab (target="_blank"). Already linked to Mark's actual profiles above.</span></div>
-  <div class="brief-row"><span class="bk">Mobile:</span><span class="bv">Footer grid collapses to 2×2. Brand tagline moves to top. Legal links remain accessible.</span></div>
-</div>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') links.classList.remove('open');
+  });
+</script>
 
 </body>
 </html>
